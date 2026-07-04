@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Workshop 2 — IT Helpdesk AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080c14;
+      --bg2: #0d1421;
+      --bg3: #111827;
+      --border: #1e2d45;
+      --blue: #3b82f6;
+      --blue-dim: #1d4ed8;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --green: #10b981;
+      --orange: #f59e0b;
+      --red: #ef4444;
+      --text: #e2e8f0;
+      --text-muted: #64748b;
+      --text-dim: #94a3b8;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(8, 12, 20, .85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--blue);
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .8rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* ── SECTIONS ──────────────────────────────────────── */
+    section {
+      min-height: 100vh;
+      padding: 100px 4rem 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    section:nth-child(even) {
+      background: var(--bg2);
+    }
+
+    .section-tag {
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: .75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 1.2rem;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: .75rem;
+    }
+
+    p {
+      color: var(--text-dim);
+      line-height: 1.7;
+      max-width: 680px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── HERO ──────────────────────────────────────────── */
+    #hero {
+      text-align: center;
+      align-items: center;
+      background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(59, 130, 246, .12) 0%, transparent 70%),
+        var(--bg);
+    }
+
+    #hero p {
+      max-width: 560px;
+      font-size: 1.1rem;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: .75rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .badge {
+      padding: .3rem .85rem;
+      border-radius: 999px;
+      font-size: .75rem;
+      font-weight: 600;
+      border: 1px solid;
+    }
+
+    .badge-blue {
+      color: var(--blue);
+      border-color: rgba(59, 130, 246, .4);
+      background: rgba(59, 130, 246, .1);
+    }
+
+    .badge-purple {
+      color: var(--purple);
+      border-color: rgba(139, 92, 246, .4);
+      background: rgba(139, 92, 246, .1);
+    }
+
+    .badge-cyan {
+      color: var(--cyan);
+      border-color: rgba(6, 182, 212, .4);
+      background: rgba(6, 182, 212, .1);
+    }
+
+    .badge-green {
+      color: var(--green);
+      border-color: rgba(16, 185, 129, .4);
+      background: rgba(16, 185, 129, .1);
+    }
+
+    .badge-orange {
+      color: var(--orange);
+      border-color: rgba(245, 158, 11, .4);
+      background: rgba(245, 158, 11, .1);
+    }
+
+    .cta-row {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+    }
+
+    .btn {
+      padding: .7rem 1.5rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      color: #fff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      background: var(--blue-dim);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* ── TECHNIQUES GRID ──────────────────────────────── */
+    .techniques-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.25rem;
+      margin-top: 2rem;
+    }
+
+    .technique-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      transition: border-color .25s, transform .25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .technique-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+    }
+
+    .technique-card.blue::before {
+      background: var(--blue);
+    }
+
+    .technique-card.purple::before {
+      background: var(--purple);
+    }
+
+    .technique-card.cyan::before {
+      background: var(--cyan);
+    }
+
+    .technique-card.green::before {
+      background: var(--green);
+    }
+
+    .technique-card.orange::before {
+      background: var(--orange);
+    }
+
+    .technique-card:hover {
+      border-color: #2d3f5a;
+      transform: translateY(-3px);
+    }
+
+    .technique-icon {
+      font-size: 1.8rem;
+      margin-bottom: .75rem;
+    }
+
+    .technique-card h3 {
+      font-size: 1rem;
+      margin-bottom: .4rem;
+    }
+
+    .technique-card p {
+      font-size: .85rem;
+      max-width: 100%;
+      margin: 0 0 1rem;
+    }
+
+    .technique-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .72rem;
+      background: rgba(0, 0, 0, .4);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: .6rem .8rem;
+      color: var(--cyan);
+      line-height: 1.6;
+      white-space: pre-wrap;
+    }
+
+    .active-pill {
+      display: inline-block;
+      padding: .2rem .6rem;
+      border-radius: 999px;
+      font-size: .65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: rgba(16, 185, 129, .15);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, .3);
+      margin-bottom: .75rem;
+    }
+
+    /* ── ARCHITECTURE VISUAL ──────────────────────────── */
+    .arch-visual {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Each layer row */
+    .arch-layer {
+      width: 100%;
+      max-width: 860px;
+      position: relative;
+    }
+
+    .arch-layer-inner {
+      border-radius: 14px;
+      border: 1px solid;
+      padding: 1rem 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+
+    .arch-layer-inner:hover {
+      transform: scale(1.015);
+      box-shadow: 0 8px 32px rgba(0,0,0,.4);
+    }
+
+    /* Color variants */
+    .layer-browser .arch-layer-inner {
+      background: rgba(59,130,246,.08);
+      border-color: rgba(59,130,246,.35);
+    }
+    .layer-server .arch-layer-inner {
+      background: rgba(139,92,246,.08);
+      border-color: rgba(139,92,246,.35);
+    }
+    .layer-ai .arch-layer-inner {
+      background: rgba(6,182,212,.08);
+      border-color: rgba(6,182,212,.35);
+    }
+    .layer-db .arch-layer-inner {
+      background: rgba(16,185,129,.08);
+      border-color: rgba(16,185,129,.35);
+    }
+    .layer-openai .arch-layer-inner {
+      background: rgba(245,158,11,.08);
+      border-color: rgba(245,158,11,.35);
+    }
+
+    .arch-layer-icon {
+      font-size: 1.9rem;
+      flex-shrink: 0;
+    }
+
+    .arch-layer-content {
+      flex: 1;
+    }
+
+    .arch-layer-title {
+      font-weight: 700;
+      font-size: .95rem;
+      margin-bottom: .25rem;
+    }
+
+    .layer-browser .arch-layer-title { color: var(--blue); }
+    .layer-server  .arch-layer-title { color: var(--purple); }
+    .layer-ai      .arch-layer-title { color: var(--cyan); }
+    .layer-db      .arch-layer-title { color: var(--green); }
+    .layer-openai  .arch-layer-title { color: var(--orange); }
+
+    .arch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .3rem;
+    }
+
+    .arch-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      padding: .15rem .55rem;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .layer-browser .arch-pill { background: rgba(59,130,246,.15);  color: #93c5fd; }
+    .layer-server  .arch-pill { background: rgba(139,92,246,.15);  color: #c4b5fd; }
+    .layer-ai      .arch-pill { background: rgba(6,182,212,.15);   color: #67e8f9; }
+    .layer-db      .arch-pill { background: rgba(16,185,129,.15);  color: #6ee7b7; }
+    .layer-openai  .arch-pill { background: rgba(245,158,11,.15);  color: #fcd34d; }
+
+    /* Connector arrow between layers */
+    .arch-connector {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 860px;
+      gap: 2px;
+      padding: 2px 0;
+      position: relative;
+    }
+
+    .arch-connector-line {
+      width: 2px;
+      height: 18px;
+      background: var(--border);
+      position: relative;
+    }
+
+    .arch-connector-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .65rem;
+      color: var(--text-muted);
+      background: var(--bg2);
+      padding: .1rem .5rem;
+      border-radius: 4px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* AI sub-modules inside the AI layer */
+    .arch-ai-modules {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: .5rem;
+      margin-top: .6rem;
+    }
+
+    .arch-ai-mod {
+      background: rgba(0,0,0,.3);
+      border: 1px solid rgba(6,182,212,.2);
+      border-radius: 8px;
+      padding: .45rem .5rem;
+      text-align: center;
+      font-size: .68rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--cyan);
+      line-height: 1.4;
+    }
+
+    .arch-ai-mod span {
+      display: block;
+      font-size: .7rem;
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* DB tables row */
+    .arch-db-tables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .4rem;
+    }
+
+    /* API endpoints row */
+    .arch-endpoints {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-top: .4rem;
+    }
+
+    .arch-endpoint {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .67rem;
+      padding: .15rem .5rem;
+      border-radius: 5px;
+      background: rgba(139,92,246,.12);
+      color: #c4b5fd;
+      border: 1px solid rgba(139,92,246,.2);
+    }
+
+    .arch-endpoint .method {
+      color: var(--cyan);
+      font-weight: 700;
+      margin-right: .25rem;
+    }
+
+    @media (max-width: 700px) {
+      .arch-ai-modules { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ── STACK TABLE ──────────────────────────────────── */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .stack-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: .3rem;
+    }
+
+    .stack-layer {
+      font-size: .7rem;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--text-muted);
+    }
+
+    .stack-tech {
+      font-size: .95rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stack-why {
+      font-size: .75rem;
+      color: var(--text-dim);
+    }
+
+    /* ── SCENARIOS ────────────────────────────────────── */
+    .scenarios-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .scenario-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .scenario-header {
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      cursor: pointer;
+      user-select: none;
+      transition: background .2s;
+    }
+
+    .scenario-header:hover {
+      background: rgba(255, 255, 255, .03);
+    }
+
+    .scenario-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: .9rem;
+      flex-shrink: 0;
+    }
+
+    .sc-a {
+      background: rgba(59, 130, 246, .2);
+      color: var(--blue);
+    }
+
+    .sc-b {
+      background: rgba(6, 182, 212, .2);
+      color: var(--cyan);
+    }
+
+    .sc-c {
+      background: rgba(16, 185, 129, .2);
+      color: var(--green);
+    }
+
+    .sc-d {
+      background: rgba(139, 92, 246, .2);
+      color: var(--purple);
+    }
+
+    .sc-e {
+      background: rgba(245, 158, 11, .2);
+      color: var(--orange);
+    }
+
+    .scenario-title {
+      flex: 1;
+      font-weight: 600;
+      font-size: .95rem;
+    }
+
+    .scenario-tags {
+      display: flex;
+      gap: .4rem;
+      flex-wrap: wrap;
+    }
+
+    .scenario-body {
+      padding: 0 1.5rem;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .4s ease, padding .4s;
+    }
+
+    .scenario-body.open {
+      max-height: 600px;
+      padding: 0 1.5rem 1.5rem;
+    }
+
+    .scenario-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: .5rem;
+    }
+
+    .scenario-steps li {
+      display: flex;
+      gap: .75rem;
+      font-size: .85rem;
+      color: var(--text-dim);
+      padding: .4rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, .04);
+    }
+
+    .step-num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: rgba(59, 130, 246, .15);
+      color: var(--blue);
+      font-size: .7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .user-msg {
+      color: var(--text);
+      font-style: italic;
+    }
+
+    .tool-badge {
+      display: inline-block;
+      padding: .1rem .45rem;
+      border-radius: 4px;
+      font-size: .68rem;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(6, 182, 212, .15);
+      color: var(--cyan);
+      border: 1px solid rgba(6, 182, 212, .25);
+    }
+
+    /* ── DELIVERABLES ─────────────────────────────────── */
+    .deliverables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .deliverable-item {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.2rem;
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+    }
+
+    .check-icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: rgba(16, 185, 129, .15);
+      color: var(--green);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .75rem;
+      margin-top: .1rem;
+    }
+
+    .deliverable-item h3 {
+      font-size: .9rem;
+      margin-bottom: .2rem;
+    }
+
+    .deliverable-item p {
+      font-size: .8rem;
+      max-width: 100%;
+    }
+
+    /* ── DOCKER SECTION ───────────────────────────────── */
+    .docker-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .docker-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .docker-card {
+      background: var(--bg3);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .docker-card h3 {
+      font-size: .9rem;
+      margin-bottom: .4rem;
+      color: var(--blue);
+    }
+
+    .docker-card p {
+      font-size: .8rem;
+      max-width: 100%;
+      margin-bottom: 1rem;
+    }
+
+    pre {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .78rem;
+      background: rgba(0, 0, 0, .5);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1rem;
+      color: var(--cyan);
+      overflow-x: auto;
+      line-height: 1.7;
+    }
+
+    pre .comment {
+      color: var(--text-muted);
+    }
+
+    pre .kw {
+      color: var(--purple);
+    }
+
+    pre .str {
+      color: var(--green);
+    }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 2rem 4rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: .8rem;
+    }
+
+    /* ── MISC ─────────────────────────────────────────── */
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 2rem 0;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    @media (max-width: 900px) {
+      section {
+        padding: 80px 1.5rem 60px;
+      }
+
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+
+      .docker-steps {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* scroll-reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s, transform .6s;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ── NAV ───────────────────────────────────────────── -->
+  <nav>
+    <div class="nav-logo">⚡ IT Helpdesk AI</div>
+    <ul class="nav-links">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#techniques">Techniques</a></li>
+      <li><a href="#architecture">Architecture</a></li>
+      <li><a href="#stack">Stack</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ──────────────────────────────────────────── -->
+  <section id="overview">
+    <div class="section-tag">Workshop 2 — Azure OpenAI API</div>
+    <h1>IT Helpdesk<br /><span class="gradient-text">AI Chatbot System</span></h1>
+    <p>A full-stack AI-powered IT support chatbot that guides employees through troubleshooting, auto-creates tickets,
+      and analyzes patterns — demonstrating every core OpenAI SDK technique.</p>
+    <div class="hero-badges">
+      <span class="badge badge-purple">🎭 Role Priming</span>
+      <span class="badge badge-blue">🧪 Few-shot</span>
+      <span class="badge badge-blue">🧠 Chain-of-Thought</span>
+      <span class="badge badge-cyan">🔧 Function Calling</span>
+      <span class="badge badge-orange">📦 Batching</span>
+      <span class="badge badge-green">🗜️ Context Compacting</span>
+    </div>
+    <div class="cta-row">
+      <a href="#techniques" class="btn btn-primary">View AI Techniques</a>
+      <a href="#architecture" class="btn btn-outline">Architecture</a>
+    </div>
+  </section>
+
+  <!-- ── TECHNIQUES ─────────────────────────────────────── -->
+  <section id="techniques">
+    <div class="section-tag">Core AI Capabilities</div>
+    <h2>AI Techniques</h2>
+    <p>Every technique from the course is implemented and visually highlighted in the UI.</p>
+
+    <div class="techniques-grid">
+
+      <div class="technique-card purple reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">🎭</div>
+        <h3>Role / Assistant Priming</h3>
+        <p>System prompt establishes "Alex" persona. First assistant message injected before real conversation starts.
+        </p>
+        <div class="technique-code">{ role: "system",
+          content: "You are Alex, a senior
+          IT support specialist..." }
+          // + injected priming message
+          { role: "assistant",
+          content: "Hello! I'm Alex..." }</div>
+      </div>
+
+      <div class="technique-card blue reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">🧪</div>
+        <h3>Few-shot Prompting</h3>
+        <p>5 labeled examples shown to the model before ticket categorization. Ensures consistent
+          hardware/software/network/account/other output.</p>
+        <div class="technique-code">User: "Laptop won't turn on"
+          Category: hardware
+
+          User: "Can't log into Office 365"
+          Category: account
+          ...
+          User: "${description}"
+          Category: ← model fills this</div>
+      </div>
+
+      <div class="technique-card blue reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">🧠</div>
+        <h3>Chain-of-Thought</h3>
+        <p>AI must reason through symptoms → causes → most likely cause → minimum fix steps before replying.</p>
+        <div class="technique-code">"Let me think through this...
+          1. Symptoms: VPN drops after ~2 min
+          2. Possible causes: client version,
+          MTU mismatch, server timeout
+          3. Most likely: MTU mismatch
+          Here's what I recommend: ..."</div>
+      </div>
+
+      <div class="technique-card cyan reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">🔧</div>
+        <h3>Function Calling (6 Tools)</h3>
+        <p>AI decides when to call tools vs. respond directly. Implements a <code>while</code> loop (not if) for chained
+          calls.</p>
+        <div class="technique-code">create_ticket()
+          get_ticket_status()
+          update_ticket()
+          list_user_tickets()
+          search_knowledge_base()
+          check_system_status()</div>
+      </div>
+
+      <div class="technique-card orange reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">📦</div>
+        <h3>Batching (Promise.all)</h3>
+        <p>All open tickets analyzed concurrently. Chunks of 5 with 1s delay between chunks for rate-limit safety.</p>
+        <div class="technique-code">const results = await Promise.all(
+          tickets.map(t =>
+          openai.chat.completions.create({
+          response_format: {
+          type: "json_object" }
+          })
+          )
+          );</div>
+      </div>
+
+      <div class="technique-card green reveal">
+        <div class="active-pill">✓ Active</div>
+        <div class="technique-icon">🗜️</div>
+        <h3>Context Compacting</h3>
+        <p>Auto-summarizes conversation history when token limit reaches 80% to prevent context window overflow while retaining key facts.</p>
+        <div class="technique-code">if (tokens > max * 0.8) {
+          const summary = await summarize(history);
+          history = [{ role: "system", 
+          content: summary }];
+          }</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── ARCHITECTURE ───────────────────────────────────── -->
+  <section id="architecture">
+    <div class="section-tag">System Design</div>
+    <h2>Architecture <span class="gradient-text">Overview</span></h2>
+    <p>Five layers, clean separation of concerns. All deployable locally with a single <code style="font-family:'JetBrains Mono',monospace;font-size:.85em;color:var(--cyan)">docker compose up</code>.</p>
+
+    <div class="arch-visual reveal">
+
+      <!-- Layer 1: Browser -->
+      <div class="arch-layer layer-browser">
+        <div class="arch-layer-inner">
+          <div class="arch-layer-icon">🌐</div>
+          <div class="arch-layer-content">
+            <div class="arch-layer-title">Browser — Single-page App (HTML / CSS / JS)</div>
+            <div class="arch-pills">
+              <span class="arch-pill">Chat UI</span>
+              <span class="arch-pill">Ticket Dashboard</span>
+              <span class="arch-pill">Batch Analysis Panel</span>
+              <span class="arch-pill">Session Export (.md)</span>
+              <span class="arch-pill">Fetch API</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">↕ REST / JSON</div>
+        <div class="arch-connector-line"></div>
+      </div>
+
+      <!-- Layer 2: Express Server -->
+      <div class="arch-layer layer-server">
+        <div class="arch-layer-inner">
+          <div class="arch-layer-icon">⚙️</div>
+          <div class="arch-layer-content">
+            <div class="arch-layer-title">Express Server — Node.js · API Gateway</div>
+            <div class="arch-endpoints">
+              <span class="arch-endpoint"><span class="method">POST</span>/api/chat</span>
+              <span class="arch-endpoint"><span class="method">POST</span>/api/batch/analyze</span>
+              <span class="arch-endpoint"><span class="method">GET</span>/api/tickets</span>
+              <span class="arch-endpoint"><span class="method">POST</span>/api/tickets</span>
+              <span class="arch-endpoint"><span class="method">GET</span>/api/sessions/:id/export</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">↕ function calls · service injection</div>
+        <div class="arch-connector-line"></div>
+      </div>
+
+      <!-- Layer 3: AI Layer -->
+      <div class="arch-layer layer-ai">
+        <div class="arch-layer-inner">
+          <div class="arch-layer-icon">🤖</div>
+          <div class="arch-layer-content">
+            <div class="arch-layer-title">AI Layer — ai/ · All intelligence lives here</div>
+            <div class="arch-ai-modules">
+              <div class="arch-ai-mod">prompts.js<span>System prompt, few-shot, CoT, priming</span></div>
+              <div class="arch-ai-mod">tools.js<span>6 function schemas (JSON Schema)</span></div>
+              <div class="arch-ai-mod">toolHandlers.js<span>Execute tools → DB queries</span></div>
+              <div class="arch-ai-mod">chatService.js<span>Sliding window + compacting + tool loop</span></div>
+              <div class="arch-ai-mod">batchService.js<span>Promise.all + chunk rate-limiting</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">↕ SQL queries via pg Pool</div>
+        <div class="arch-connector-line"></div>
+      </div>
+
+      <!-- Layer 4: PostgreSQL -->
+      <div class="arch-layer layer-db">
+        <div class="arch-layer-inner">
+          <div class="arch-layer-icon">🗄️</div>
+          <div class="arch-layer-content">
+            <div class="arch-layer-title">PostgreSQL — Docker Container · Mock Data</div>
+            <div class="arch-pills">
+              <span class="arch-pill">users (20)</span>
+              <span class="arch-pill">tickets (30)</span>
+              <span class="arch-pill">kb_articles (15)</span>
+              <span class="arch-pill">conversation_history</span>
+              <span class="arch-pill">system_status (8 services)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- connector -->
+      <div class="arch-connector">
+        <div class="arch-connector-line"></div>
+        <div class="arch-connector-label">↕ HTTPS · AzureOpenAI SDK</div>
+        <div class="arch-connector-line"></div>
+      </div>
+
+      <!-- Layer 5: Azure OpenAI -->
+      <div class="arch-layer layer-openai">
+        <div class="arch-layer-inner">
+          <div class="arch-layer-icon">✨</div>
+          <div class="arch-layer-content">
+            <div class="arch-layer-title">Azure OpenAI — gpt-4o</div>
+            <div class="arch-pills">
+              <span class="arch-pill">chat.completions.create()</span>
+              <span class="arch-pill">tools + tool_choice</span>
+              <span class="arch-pill">response_format: json_object</span>
+              <span class="arch-pill">max_tokens · temperature</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /.arch-visual -->
+  </section>
+
+  <!-- ── STACK ──────────────────────────────────────────── -->
+  <section id="stack">
+    <div class="section-tag">Technology</div>
+    <h2>Tech <span class="gradient-text">Stack</span></h2>
+    <p>Minimal, pragmatic stack chosen for JS familiarity and zero-friction local deploy.</p>
+
+    <div class="stack-grid reveal">
+      <div class="stack-item">
+        <div class="stack-layer">Backend</div>
+        <div class="stack-tech">Node.js + Express</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-layer">AI Integration</div>
+        <div class="stack-tech">Azure OpenAI SDK</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-layer">Database</div>
+        <div class="stack-tech">PostgreSQL</div>
+      </div>
+      <div class="stack-item">
+        <div class="stack-layer">Frontend</div>
+        <div class="stack-tech">HTML/CSS/JS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <p>Workshop 2 — Building Real-World Chatbot Systems Using Azure OpenAI API</p>
+  </footer>
+
+  <script>
+    // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+
+</html>

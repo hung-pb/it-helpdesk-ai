@@ -77,6 +77,11 @@ app.get('/api/users', async (req, res) => {
   }
 });
 
+// GET /presentation — serves the workshop slides
+app.get('/presentation', (req, res) => {
+  res.sendFile(path.join(__dirname, 'presentation', 'index.html'));
+});
+
 // SPA catch-all
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
@@ -89,7 +94,8 @@ async function start() {
     app.listen(PORT, () => {
       const dbUrl = (process.env.DATABASE_URL || '').replace(/:([^:@]*)@/, ':***@');
       console.log(`\n⚡ IT Helpdesk AI Chatbot`);
-      console.log(`   URL: http://localhost:${PORT}`);
+      console.log(`   App:          http://localhost:${PORT}`);
+      console.log(`   Presentation: http://localhost:${PORT}/presentation`);
       console.log(`   DB:  ${dbUrl}`);
       console.log('');
     });
